@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema ONG</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 92%;
+    padding: 10px;
+    margin: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #4facfe;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+.section {
+    display: none;
+}
+
+.menu button {
+    width: 30%;
+    margin: 5px;
+}
+
+ul {
+    text-align: left;
+    padding-left: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sistema de Donaciones ONG</h1>
+
+<!-- MENÚ -->
+<div class="container menu">
+    <button onclick="mostrar('donantes')">Donantes</button>
+    <button onclick="mostrar('campanas')">Campañas</button>
+    <button onclick="mostrar('donaciones')">Donaciones</button>
+</div>
+
+<!-- DONANTES -->
+<div id="donantes" class="container section">
+    <h2>Registro de Donantes</h2>
+
+    <input id="d_nombre" placeholder="Nombre">
+    <input id="d_tel" placeholder="Teléfono">
+    <input id="d_correo" placeholder="Correo">
+
+    <button onclick="guardarDonante()">Guardar</button>
+    <button onclick="limpiarDonante()">Limpiar</button>
+
+    <h3>Lista de Donantes</h3>
+    <ul id="listaDonantes"></ul>
+</div>
+
+<!-- CAMPAÑAS -->
+<div id="campanas" class="container section">
+    <h2>Registro de Campañas</h2>
+
+    <input id="c_nombre" placeholder="Nombre de campaña">
+    <input id="c_meta" placeholder="Meta ($)">
+
+    <button onclick="guardarCampana()">Guardar</button>
+    <button onclick="limpiarCampana()">Limpiar</button>
+
+    <h3>Lista de Campañas</h3>
+    <ul id="listaCampanas"></ul>
+</div>
+
+<!-- DONACIONES -->
+<div id="donaciones" class="container section">
+    <h2>Registro de Donaciones</h2>
+
+    <input id="do_nombre" placeholder="Donante">
+    <input id="do_monto" placeholder="Monto">
+
+    <button onclick="guardarDonacion()">Guardar</button>
+    <button onclick="limpiarDonacion()">Limpiar</button>
+
+    <h3>Lista de Donaciones</h3>
+    <ul id="listaDonaciones"></ul>
+</div>
+
+<script>
+
+// MOSTRAR SECCIÓN
+function mostrar(sec) {
+    document.querySelectorAll('.section').forEach(s => {
+        s.style.display = 'none';
+    });
+    document.getElementById(sec).style.display = 'block';
+}
+
+// DONANTES
+function guardarDonante() {
+    let nombre = document.getElementById("d_nombre").value.trim();
+    let tel = document.getElementById("d_tel").value.trim();
+    let correo = document.getElementById("d_correo").value.trim();
+
+    if(nombre === ""){
+        alert("Ingrese el nombre del donante");
+        return;
+    }
+
+    let lista = document.getElementById("listaDonantes");
+    let item = document.createElement("li");
+    item.textContent = nombre + " | " + tel + " | " + correo;
+
+    lista.appendChild(item);
+    limpiarDonante();
+}
+
+function limpiarDonante() {
+    document.getElementById("d_nombre").value = "";
+    document.getElementById("d_tel").value = "";
+    document.getElementById("d_correo").value = "";
+}
+
+// CAMPAÑAS
+function guardarCampana() {
+    let nombre = document.getElementById("c_nombre").value.trim();
+    let meta = document.getElementById("c_meta").value.trim();
+
+    if(nombre === ""){
+        alert("Ingrese el nombre de la campaña");
+        return;
+    }
+
+    let lista = document.getElementById("listaCampanas");
+    let item = document.createElement("li");
+    item.textContent = nombre + " | Meta: $" + meta;
+
+    lista.appendChild(item);
+    limpiarCampana();
+}
+
+function limpiarCampana() {
+    document.getElementById("c_nombre").value = "";
+    document.getElementById("c_meta").value = "";
+}
+
+// DONACIONES
+function guardarDonacion() {
+    let nombre = document.getElementById("do_nombre").value.trim();
+    let monto = document.getElementById("do_monto").value.trim();
+
+    if(nombre === "" || monto === ""){
+        alert("Complete todos los campos");
+        return;
+    }
+
+    let lista = document.getElementById("listaDonaciones");
+    let item = document.createElement("li");
+    item.textContent = nombre + " donó $" + monto;
+
+    lista.appendChild(item);
+    limpiarDonacion();
+}
+
+function limpiarDonacion() {
+    document.getElementById("do_nombre").value = "";
+    document.getElementById("do_monto").value = "";
+}
+
+</script>
+
+</body>
+</html>
